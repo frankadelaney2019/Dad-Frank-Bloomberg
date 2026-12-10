@@ -1,0 +1,6 @@
+textual>=1.0
+textual-plotext>=1.0
+yfinance>=0.2.54
+pandas>=2.0
+numpy
+requests

@@ -1,0 +1,18 @@
+# One Yahoo symbol per line. These are the tickers the web terminal can show.
+# Add a line, commit, and the next data run picks it up.
+NVDA
+AAPL
+MSFT
+AMZN
+GOOGL
+META
+TSLA
+AVGO
+JPM
+BRK-B
+SPY
+QQQ
+GLD
+TLT
+BTC-USD
+ETH-USD
