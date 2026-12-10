@@ -147,9 +147,12 @@ class Data:
             return [{"date": "2026-11-01", "form": "10-Q", "desc": "Demo filing", "link": ""}]
         hdr = {"User-Agent": SEC_UA}
         if self._cik is None:
-            j = requests.get("https://www.sec.gov/files/company_tickers.json", headers=hdr, timeout=15).json()
+            resp = requests.get("https://www.sec.gov/files/company_tickers.json", headers=hdr, timeout=15)
+            if not resp.ok:
+                raise ValueError(f"SEC EDGAR refused the request (HTTP {resp.status_code}); set SEC_USER_AGENT to 'Name email'")
+            j = resp.json()
             self._cik = {v["ticker"].upper(): str(v["cik_str"]).zfill(10) for v in j.values()}
-        cik = self._cik.get(sym.upper())
+        cik = self._cik.get(sym.upper()) or self._cik.get(sym.upper().replace("-", "."))
         if not cik:
             raise ValueError(f"{sym} not found on EDGAR")
         j = requests.get(f"https://data.sec.gov/submissions/CIK{cik}.json", headers=hdr, timeout=15).json()

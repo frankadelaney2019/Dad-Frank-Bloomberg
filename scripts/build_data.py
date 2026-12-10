@@ -102,7 +102,7 @@ def ticker_payload(d: Data, sym: str, bars_only: bool = False) -> dict:
         out["news"] = d.news(sym)[:20]
     except Exception as e:  # noqa: BLE001
         print(f"  news {sym}: {e}")
-    if "-" not in sym and "^" not in sym and "=" not in sym:
+    if "^" not in sym and "=" not in sym and not sym.endswith("-USD"):
         try:
             out["filings"] = d.filings(sym, 25)
         except Exception as e:  # noqa: BLE001
