@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBTERM</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <span class="brand">BBTERM</span>
+  <form id="cmdform" autocomplete="off">
+    <span class="prompt">&gt;</span>
+    <input id="cmd" spellcheck="false" placeholder="NVDA GP &lt;GO&gt;    type HELP for commands" autofocus>
+    <button type="submit">GO</button>
+  </form>
+  <span id="clock"></span>
+</header>
+<main id="grid">
+  <section class="panel" id="p_wei">
+    <h2>WORLD MARKETS  WEI</h2>
+    <div class="body"><table id="wei"><thead><tr><th>RGN</th><th>INDEX</th><th class="n">LAST</th><th class="n">CHG</th><th class="n">%CHG</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel" id="p_chart">
+    <h2 id="chart_title">CHART  GP</h2>
+    <div class="body chartbody">
+      <div id="desc" hidden></div>
+      <div id="chart"></div>
+    </div>
+  </section>
+  <section class="panel" id="p_news">
+    <h2 id="news_title">NEWS  N</h2>
+    <div class="body"><table id="news"><thead><tr id="news_head"><th>TIME</th><th>SOURCE</th><th>HEADLINE</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel" id="p_bt">
+    <h2 id="bt_title">BACKTEST  BT</h2>
+    <div class="body chartbody">
+      <div id="bt_stats"></div>
+      <div id="bt_chart"></div>
+    </div>
+  </section>
+</main>
+<footer id="status">Loading ...</footer>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
